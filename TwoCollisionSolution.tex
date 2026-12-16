@@ -1,0 +1,123 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newcommand{\F}{\mathbb F_p}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{The two-collision gap for permutation graphs\\[3pt]\large Recovering a transposition from four moments}
+\author{}\date{}
+\begin{document}
+\maketitle
+\vspace{-3em}
+\begin{abstract}
+For a permutation of a prime field, count the slopes attained by exactly two unordered pairs of graph points. We show that more than $(p+1)/2$ such slopes force the graph to be an affine permutation with two outputs exchanged. Together with the two-line construction of the supplied note, this proves its Conjecture 1.1. The upper bound is formalized in Lean 4. The main step is to reconstruct a signed correction to the graph before proving that the points it subtracts actually belong to the graph.
+\end{abstract}
+\section{The bound}
+Let $p\ge11$ be prime. For a permutation $f$ of $\F$ put
+\[
+ n_a(t)=|\{x:f(x)-ax=t\}|,\quad C_f(a)=\sum_{t\in\F}\binom{n_a(t)}2,\quad
+ D=\{a:C_f(a)=2\},\quad T(f)=|D|.
+\]
+A \emph{swapped line} is a permutation for which there are $i\ne j$ and $b\ne0,c\in\F$ such that $f(\tau(x))=bx+c$ for every $x$, where $\tau$ exchanges $i,j$. Let $M(p)$ be the maximum of $T(f)$ excluding swapped lines.
+\begin{theorem}\label{main}
+If $2T(f)>p+1$, then $f$ is a swapped line.
+\end{theorem}
+\begin{corollary}\label{limit}
+For every prime $p\ge11$,
+\[
+ \frac{p-5}{2}\le M(p)\le\frac{p+1}{2}.
+ \qquad\text{In particular}\qquad
+ \lim_{\substack{p\to\infty\\p\text{ prime}}}\frac{M(p)}p=\frac12 .
+\]
+\end{corollary}
+We prove the theorem in Sections 2--4. Section 5 recalls the lower bound from \cite[Theorem 3.3]{note}. Counts are integers; all polynomial and moment calculations take place in $\F$.
+
+\section{Exceptional values and their squares}
+Assume $2|D|>p+1$. As $p$ is odd, $2|D|\ge p+3$. We need the following elementary observation.
+\begin{lemma}\label{conic}
+If a polynomial $Q$ of degree at most two takes nonzero square values on $D$, then $Q$ is the square of an affine polynomial.
+\end{lemma}
+\begin{proof}
+Fix $a_0\in D$ and a point $(a_0,w_0)$ on $w^2=Q(a)$. Above $D\setminus\{a_0\}$ are $2(|D|-1)>p$ points. Two have the same slope from $(a_0,w_0)$. Their common nonvertical line $w=ba+c$ therefore meets the curve in three distinct abscissas. The polynomial $Q(A)-(bA+c)^2$ must vanish identically.
+\end{proof}
+
+For $1\le k<p-1$ the sum of $k$th powers over $\F$ is zero, by cyclicity of $\F^\times$. Consequently
+\[
+ S_k(A)=\sum_x(f(x)-Ax)^k
+\]
+has zero constant and degree-$k$ coefficients. In particular $S_1=0$, $S_2=k_0 A$ and $S_3=A(l+mA)$ for constants $k_0,l,m$.
+
+For $a\in D$ a triple is impossible, as it would give three pairs. Exactly two values occur twice, and exactly two are missing. Their respective sums agree by $S_1=0$. Thus the doubled values are $h_a\pm w_a$ and the missing ones $h_a\pm z_a$, with $w_a,z_a\ne0$ and $w_a^2\ne z_a^2$. Subtracting the full-field sums gives
+\[
+ S_2(a)=2(w_a^2-z_a^2)\ne0,\qquad S_3(a)=3h_a S_2(a).
+\]
+Hence $k_0\ne0$, every $a\in D$ is nonzero, and $h_a=(l+ma)/(3k_0)=Y-aX$ for fixed $X,Y$. This is the common center of \cite[Theorem 2.2]{note}.
+
+Now form the centered fourth moment
+\[
+ R(A)=\sum_x\big((f(x)-Y)-A(x-X)\big)^4.
+\]
+Translation preserves the full-field sums, so $R$ has degree at most three and zero constant term. At $a\in D$ its value is $2(w_a^4-z_a^4)$. Therefore the polynomials
+\[
+ W(A)=\frac{R(A)}{2k_0A}+\frac{k_0 A}{4},\qquad
+ Z(A)=\frac{R(A)}{2k_0A}-\frac{k_0 A}{4}
+\]
+have degree at most two and give $w_a^2,z_a^2$, respectively. By Lemma~\ref{conic} they are squares. Their quadratic and constant coefficients agree, but their linear coefficients differ. Choosing equal leading coefficients for the two square roots forces opposite constant coefficients. Thus
+\[
+ W=(bA+c)^2,\qquad Z=(bA-c)^2,\qquad bc\ne0.
+\]
+
+\section{A correction with uniform projections}
+Set $i=X-b$, $j=X+b$, $u=Y+c$, $v=Y-c$. Thus $i\ne j$ and $u\ne v$. At every $a\in D$, the doubled values are $u-ai,v-aj$ and the missing ones are $v-ai,u-aj$, independently of the signs chosen for $w_a,z_a$. Write $[x,y]$ for point mass at $(x,y)$ and put
+\[
+ \mu=\sum_x[x,f(x)]-[i,u]-[j,v]+[i,v]+[j,u].
+\]
+At every slope in $D$ the projection $y-ax$ of $\mu$ has mass one at every value. Crucially, $\mu$ is a \emph{signed} measure: nothing yet shows $f(i)=u$ or $f(j)=v$.
+
+Let $t=(p+1)/2$ and $r=p-2-t$. Then $|D|>t$, $t<p-1$, $r+2\le t$ and $2r+4=p-1$. For $1\le n\le t$, the polynomial
+\[
+ \sum_{x,y}\mu(x,y)(y-Ax)^n
+\]
+has degree at most $n$ and vanishes on $D$, hence is identically zero. For $m\ge1$, $s\ge0$, $m+s=n$, the coefficient of $A^s$ equals $(-1)^s\binom ns\sum_x x^s g_m(x)$, where
+\[
+ g_m(x)=f(x)^m-\mathbf1_{x=i}(u^m-v^m)-\mathbf1_{x=j}(v^m-u^m).
+\]
+As $n<p$, the binomial coefficient is nonzero. We obtain
+\[
+ \sum_x x^s g_m(x)=0\qquad(1\le m\le t,\quad 0\le s\le t-m).
+\]
+The polynomial $P_m(U)=\sum_x g_m(x)(1-(U-x)^{p-1})$ interpolates $g_m$ by Fermat's theorem. For $r+m<N\le p-1$, its coefficient of $U^N$ is a scalar multiple of $\sum_x x^{p-1-N}g_m(x)$, which vanishes because $p-1-N\le t-m$. Thus
+\begin{equation}\label{degree}
+ \deg P_m\le r+m\qquad(1\le m\le t).
+\end{equation}
+
+\section{Why the correction is an actual swap}
+Put $P=P_1$. Away from $i,j$, the polynomials $P^2$ and $P_2$ agree. Their degrees are at most $2r+2<p-2$, so they coincide everywhere. At $i$ this gives
+\[
+ (f(i)-u+v)^2=f(i)^2-u^2+v^2,
+ \qquad 2(u-v)(f(i)-u)=0.
+\]
+Hence $f(i)=u$; similarly $f(j)=v$. Thus $P$ represents the permutation obtained by swapping these outputs, and $P_m$ represents its $m$th power pointwise.
+
+Suppose $\deg P=d+1\ge2$. By \eqref{degree}, $1\le d\le r$. Set $q=\lfloor r/d\rfloor$ and $m=q+1\le r+1\le t$. Since $md>r$, $qd\le r$ and $(q-1)(d-1)\ge0$,
+\[
+ r+m<m(d+1)=qd+q+d+1\le2r+2<p-2.
+\]
+But then $P^m$ and $P_m$ agree everywhere and both have degree below $p$, while $\deg P^m>r+m\ge\deg P_m$. This contradiction proves $P$ affine. Its slope is nonzero because it represents a permutation. This proves Theorem~\ref{main}.\hfill$\square$
+
+\section{The lower bound and the limit}
+For completeness, let $Q$ be the nonzero squares, $q=|Q|=(p-1)/2$. Choose $c\in Q$ such that $(1+c)/2\notin Q$. Otherwise $z\mapsto(1+z)/2$ would permute $Q$, impossible since $\sum_{z\in Q}z=0$ by multiplication by a nonidentity square, whereas the sum of the images is $q/2\ne0$. In particular $c\ne1$.
+
+Let $F(x)=x$ on $Q$ and $F(x)=cx$ elsewhere. This permutes the field. Choose $j\in Q\setminus\{1,c,c^{-1}\}$ and exchange the outputs at $1,j$ to obtain $f$. The two original lines each contain $q+1$ points; the first loses two and the second gains none. Any other line contains at most two old and two new points. Thus no line has $p-2$ points, excluding a swapped line.
+
+For $a\notin\{1,c\}$ the nonzero parts of the old projection are the cosets $(1-a)Q$ and $(c-a)(\F^\times\setminus Q)$. They are disjoint precisely when $(1-a)/(c-a)\in Q$. This ratio maps $\F\setminus\{c\}$ bijectively to $\F\setminus\{1\}$, giving $q-1$ bijective slopes, including $0$ but not $-1$ by the choice of $c$ (also when $c=-1$).
+
+At each nonzero bijective slope, the inserted values $j-a,1-aj$ differ from both removed values $1-a,j-aj$ and from each other, the latter because $a\ne-1$. Each matches one unchanged value, giving two pairs. At other slopes outside $\{1,c\}$ with coincident cosets at least $q-2\ge3$ disjoint pairs survive; at $1,c$ a fiber of size at least $q-1$ survives. Zero contributes nothing. Hence $T(f)=q-2=(p-5)/2$. Combining this with Theorem~\ref{main} and dividing by $p$ proves Corollary~\ref{limit}.\hfill$\square$
+
+\section*{Formal verification}
+Lean 4.37.0 checks Theorem~\ref{main} as \texttt{Gap.gap} and its contrapositive as \texttt{Gap.upper}. The input is a permutation of \texttt{ZMod p}; \texttt{Gap.collisions} sums natural-number binomial coefficients of fiber sizes. No moment, interpolation or geometric hypothesis is assumed. The axiom audit lists only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. Section 5 and the limiting corollary are paper proofs, not part of this kernel check.
+\begin{thebibliography}{1}
+\bibitem{note} \emph{The two-collision gap for permutation graphs over prime fields}, supplied research note, \texttt{TwoCollisionGap.pdf}, Sections 1--3.
+\end{thebibliography}
+\end{document}

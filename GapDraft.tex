@@ -1,0 +1,74 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F_p}
+\title{The two-collision gap via a signed rectangle}
+\author{Mathematical draft --- partial Lean verification}
+\date{}
+\begin{document}
+\maketitle
+For a permutation $f$ of $\F$, write $D$ for the slopes $a$ at which exactly two unordered pairs of distinct graph points have equal projection $y-ax$, and put $t=|D|$. A swapped line is an affine permutation with two outputs exchanged.
+\begin{theorem}
+For prime $p\ge11$, if $2t>p+1$, then $f$ is a swapped line. Consequently the maximum $M(p)$ over all other permutations satisfies
+\[
+ (p-5)/2\le M(p)\le(p+1)/2,
+ \qquad \lim_{p\to\infty,\ p\text{ prime}} M(p)/p=1/2.
+\]
+\end{theorem}
+The lower bound is Theorem 3.3 of the supplied note [1]. We give the upper bound independently. The key is not to assume that points inferred from exceptional projections actually belong to the graph.
+
+\begin{lemma}\label{conic}
+If $Q\in\F[A]$ has degree at most two and takes nonzero square values at more than $(p+1)/2$ inputs, then $Q$ is the square of an affine polynomial.
+\end{lemma}
+\begin{proof}
+The curve $w^2=Q(a)$ has more than $p+1$ points. Fix one $(a_0,w_0)$ with $w_0\ne0$. The vertical line has at most one further point. Among the $p$ other lines through this point, the one of slope $Q'(a_0)/(2w_0)$ has a double root on substitution. Unless some substitution gives the zero polynomial, that line contains no further point, and each other line contains at most one further point. This gives at most $1+1+(p-1)=p+1$ points. An identically zero substitution gives the required square.
+\end{proof}
+\paragraph{Recovering the rectangle.}
+Assume $2t>p+1$. We have $0\notin D$. Put $S_k(A)=\sum_x(f(x)-Ax)^k$. For $1\le k<p-1$, the sum of $k$th powers in $\F$ is zero by cyclicity. Thus $S_k$ has zero constant and $A^k$ coefficients. For $a\in D$ there are two doubletons and two holes, since a triple would contribute three pairs. Their sums agree by $S_1=0$, so the doubled and missing values respectively are
+\[
+ h_a\pm w_a,\qquad h_a\pm z_a,
+\]
+with $w_az_a\ne0$ and $w_a^2\ne z_a^2$. Hence $S_2(a)=2(w_a^2-z_a^2)$ and $S_3(a)=3h_a S_2(a)$. Write $S_2(A)=kA$ with $k\ne0$. The polynomial $h(A)=S_3(A)/(3kA)=Y-AX$ is affine and agrees with $h_a$ on $D$.
+
+Now $R(A)=\sum_x((f(x)-Y)-A(x-X))^4$ again has zero constant and fourth-degree coefficients. On $D$ it equals $2(w_a^4-z_a^4)$, since translation preserves the full-field power sum. Thus
+\[
+ W,Z=\frac12\left(\frac{R(A)}{kA}\ \pm\ \frac{kA}{2}\right)
+\]
+are polynomials of degree at most two representing $w_a^2,z_a^2$ respectively. By Lemma~\ref{conic}, both are squares. Their constant and quadratic coefficients agree and their linear coefficients differ. Thus, choosing signs, $W=(bA+c)^2$ and $Z=(bA-c)^2$ with $bc\ne0$: the two leading square roots can be chosen equal, and then the constant square roots must be opposite.
+
+Set $i=X-b$, $j=X+b$, $u=Y+c$, $v=Y-c$. The doubled values are $u-ai,v-aj$ and the holes are $v-ai,u-aj$. With $[x,y]$ denoting point mass, form the signed measure
+\[
+ \mu=\sum_x[x,f(x)]-[i,u]-[j,v]+[i,v]+[j,u].
+\]
+Every projection of $\mu$ at a slope in $D\cup\{0\}$ is uniform, the zero slope because the correction preserves the output multiset. This is a signed identity, not yet an exchange of graph points.
+
+\paragraph{Degree bounds.}
+We may replace $D$ by any subset of size $(p+3)/2$ and reset $t$ to that size, so $t\le p-2$. For $1\le n\le t$, the polynomial $\sum_{x,y}\mu(x,y)(y-Ax)^n$ has degree at most $n$ and at least $t+1$ roots, so vanishes identically. All binomial coefficients in row $n<p$ are nonzero modulo $p$. Consequently the column moments $g_m(x)=\sum_y\mu(x,y)y^m$ satisfy
+\[
+ \sum_x x^s g_m(x)=0\qquad(1\le m\le t,\ 0\le s\le t-m).
+\]
+Write $P_m$ for the polynomial of degree at most $p-1$ interpolating $g_m$. The last sum equals minus the coefficient of $X^{p-1-s}$ in $P_m$: the only positive multiple of $p-1$ in the possible exponent range is $p-1$, and the sum of constants vanishes. Therefore
+\[
+ \deg P_m\le r+m,\qquad r=p-2-t,\qquad 2r+4<p.
+\]
+
+\paragraph{Rigidity.}
+Put $P=P_1$. Away from $i,j$, $P^2=P_2$ pointwise. Both degrees are at most $2r+2<p-2$, so these polynomials coincide. At $i$ this says
+\[
+ (f(i)-u+v)^2=f(i)^2-u^2+v^2,
+\]
+forcing $f(i)=u$ because $2(u-v)\ne0$. Similarly $f(j)=v$. Thus $P$ represents the permutation obtained by exchanging precisely those outputs, and $P_m$ represents its $m$th power.
+
+Suppose $\deg P=d+1\ge2$, so $1\le d\le r$. Set $q=\lfloor r/d\rfloor$ and $m=q+1\le r+1\le t$. Then $md>r$, while $qd\le r$ and $q+d\le qd+1$ by $(q-1)(d-1)\ge0$. Thus
+\[
+ r+m<m(d+1)=qd+q+d+1\le 2r+2<p-2.
+\]
+This contradicts $P^m=P_m$, since they agree on the field and both degrees are below $p$, but $\deg P_m\le r+m$. Hence $P$ is affine, necessarily nonconstant, proving the assertion. The limit follows by division by $p$ and squeezing.\hfill$\square$
+
+\paragraph{Verification scope.} The Lean statement \texttt{Gap.rigidity} concerns only the last step, assuming the column degree bounds and distinct rectangle coordinates. This draft does not claim a kernel check of the entire theorem.
+\begin{thebibliography}{1}
+\bibitem{note} \emph{The two-collision gap for permutation graphs over prime fields}, supplied research note, \texttt{TwoCollisionGap.pdf}, Theorem 3.3.
+\end{thebibliography}
+\end{document}
